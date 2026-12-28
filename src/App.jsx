@@ -51,9 +51,15 @@ export default function App() {
   // Kept in the address bar only while a new password is still to be chosen, so a reload keeps the screen.
   useEffect(() => { if (returned.has('auth') && returned.get('auth') !== 'reset') leaveReturn(); }, [returned]);
   const { data, loadError, load, run, setDialog, signedOut, setSignedOut, entered } = useStore();
+  const [loginDelayDone, setLoginDelayDone] = useState(false);
+  useEffect(() => {
+    if (!entered || !data) { setLoginDelayDone(false); return; }
+    const timer = setTimeout(() => setLoginDelayDone(true), 2000);
+    return () => clearTimeout(timer);
+  }, [entered, data]);
   // The loading screen is written into index.html, so it is up before any of this has downloaded. The app
   // only shows and hides it, and mentions the workspace only to someone who has just logged in.
-  const loading = !data && !signedOut && !loadError;
+  const loading = (!data && !signedOut && !loadError) || (entered && data && !loginDelayDone);
   useLayoutEffect(() => {
     document.getElementById('splash').hidden = !loading;
     document.getElementById('splash-text').hidden = !entered;
