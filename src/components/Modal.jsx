@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 
 /** Native dialog: traps focus and closes on Escape. Becomes a bottom sheet on phones. */
-export default function Modal({ title, onClose, footer, children, small, onSubmit }) {
+export default function Modal({ title, onClose, footer, children, small, onSubmit, floating = false }) {
   const ref = useRef(null);
   useEffect(() => {
     const dialog = ref.current;
@@ -11,7 +11,7 @@ export default function Modal({ title, onClose, footer, children, small, onSubmi
   }, []);
   const Body = onSubmit ? 'form' : 'div';
   return (
-    <dialog ref={ref} className={`modal ${small ? 'small' : ''}`}
+    <dialog ref={ref} className={`modal ${small ? 'small' : ''} ${floating ? 'floating' : ''}`}
       // React hands a popup's "cancel" (the Escape key) on to the dialog it was opened from, so act on our own only.
       onCancel={(e) => { if (e.target !== ref.current) return; e.preventDefault(); onClose(); }}
       onMouseDown={(e) => e.target === ref.current && onClose()}>

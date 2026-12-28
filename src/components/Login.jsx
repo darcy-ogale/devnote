@@ -113,7 +113,7 @@ function Social({ remember, newTab }) {
       </div>
       <Problem error={error} />
       {soon && (
-        <Modal title="Coming soon" small onClose={close} footer={<button type="button" className="btn primary" onClick={close}>Got it</button>}>
+        <Modal title="Coming soon" small floating onClose={close} footer={<button type="button" className="btn primary" onClick={close}>Got it</button>}>
           <p>Signing in with {soon} isn't set up yet. For now, please use your email and password.</p>
         </Modal>
       )}
