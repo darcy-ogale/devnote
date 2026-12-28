@@ -138,6 +138,11 @@ kbd { font: 11px 'Geist Mono Variable', monospace; border: 1px solid var(--line)
 .calendar { container-type: inline-size; }
 .cal-body, .cal-sheet { display: flex; flex-direction: column; gap: 10px; }
 .cal-top, .cal-month { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cal-actions { display: flex; align-items: center; gap: 8px; }
+.cal-toggle { display: none; }
+.cal-toggle svg { transition: transform .18s; }
+.cal-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+.cal-body[hidden] { display: none; }
 .cal-month strong { font-size: 16px; font-weight: 750; letter-spacing: -.01em; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
 .cal-grid abbr { padding-bottom: 2px; color: var(--muted); font-size: 11.5px; font-weight: 700; text-decoration: none; }
@@ -481,6 +486,7 @@ select.status option { background: var(--surface); color: var(--ink); }
   .stat strong { font-size: 22px; }
   .stat:last-child { grid-column: 1 / -1; }
   .calendar { padding-inline: 12px; }
+  .cal-toggle { display: inline-flex; }
   .cal-grid { gap: 2px; }
   .row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px; padding: 11px 10px 11px 3px; }
   .row-side { grid-column: 2; }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { today } from '../../shared/schema.js';
 import { holidaysIn, isAnnounced } from '../lib/holidays.js';
 import { useStore } from '../store.jsx';
@@ -19,6 +19,7 @@ export default function Calendar() {
   const now = today();
   const [shown, setShown] = useState(now.slice(0, 7)); // YYYY-MM
   const [picked, setPicked] = useState(''); // YYYY-MM-DD, or none for the whole month
+  const [expanded, setExpanded] = useState(() => !window.matchMedia('(max-width: 767px)').matches);
 
   const [year, month] = shown.split('-').map(Number);
   const blanks = new Date(year, month - 1, 1).getDay();
@@ -40,9 +41,14 @@ export default function Calendar() {
     <section className="card wide calendar">
       <div className="cal-top">
         <h2><CalendarDays size={17} />Calendar</h2>
-        <button type="button" className="btn" onClick={() => show(now.slice(0, 7))}>Today</button>
+        <div className="cal-actions">
+          <button type="button" className="btn" onClick={() => show(now.slice(0, 7))}>Today</button>
+          <button type="button" className="btn cal-toggle" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+            {expanded ? 'Hide calendar' : 'Show calendar'}<ChevronDown size={16} />
+          </button>
+        </div>
       </div>
-      <div className="cal-body">
+      <div className="cal-body" hidden={!expanded}>
         <div className="cal-sheet">
           <div className="cal-month">
             <button type="button" className="icon-btn" aria-label="Previous month" onClick={() => move(-1)}><ChevronLeft size={19} /></button>
