@@ -63,6 +63,7 @@ export default function App() {
   useLayoutEffect(() => {
     document.getElementById('splash').hidden = !loading;
     document.getElementById('splash-text').hidden = !entered;
+    document.getElementById('splash-logo').hidden = entered;
   }, [loading, entered]);
   const [page = 'dashboard', param] = useRoute();
   const [drawer, setDrawer] = useState(false);
