@@ -12,7 +12,6 @@ export default function Notes({ param }) {
   const note = data.notes.find((n) => n.id === param);
   const shown = data.notes.filter((n) => matches('notes', n, filters)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   const pinned = shown.filter((n) => n.pinned);
-  const recent = data.notes.filter((n) => n.viewedAt).sort((a, b) => b.viewedAt.localeCompare(a.viewedAt)).slice(0, 4);
 
   const id = note?.id;
   useEffect(() => { if (id) run('POST', `/notes/${id}/view`, {}); }, [id, run]);
@@ -44,9 +43,6 @@ export default function Notes({ param }) {
           <button className="btn primary" onClick={create}><Plus size={16} />New note</button>
         </div>
         <Filters types={['notes']} records={data.notes} value={filters} onChange={setFilters} placeholder="Search notes" />
-        {recent.length > 0 && !filters.q && (
-          <div className="recent"><h4>Recently viewed</h4><div>{recent.map((n) => <a key={n.id} className="chip" href={`#/notes/${n.id}`}>{n.title}</a>)}</div></div>
-        )}
         {pinned.length > 0 && <><h4>Pinned</h4><ul>{pinned.map(item)}</ul><h4>All notes</h4></>}
         <ul>{shown.filter((n) => !n.pinned).map(item)}</ul>
         {shown.length === 0 && <Empty icon={NotebookPen} title={data.notes.length ? 'No notes match' : 'No notes yet'}><p>{data.notes.length ? 'Try a different search.' : 'Keep snippets, reminders and decisions here.'}</p></Empty>}
