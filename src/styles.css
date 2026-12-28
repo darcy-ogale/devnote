@@ -489,7 +489,7 @@ select.status option { background: var(--surface); color: var(--ink); }
   .toolbar { justify-content: flex-start; }
   .toolbar .chips { flex-basis: 100%; }
   .modal, .modal.small { width: 100vw; max-height: 94dvh; margin: auto 0 0; border-bottom: 0; border-radius: 22px 22px 0 0; }
-  .modal.floating { width: min(430px, calc(100vw - 32px)); margin: auto 16px calc(16px + env(safe-area-inset-bottom)); border-bottom: 1px solid var(--line); border-radius: 22px; }
+  .modal.floating { width: min(430px, calc(100vw - 32px)); margin: auto 16px; border-bottom: 1px solid var(--line); border-radius: 22px; }
   .modal-box > footer { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
   .modal-box > footer .btn { flex: 1 0 auto; }
   .modal-box > footer .spacer { display: none; }
