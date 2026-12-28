@@ -22,10 +22,9 @@
       #splash .wave-bottom { bottom: 0; left: 0; width: min(560px, 82vw); }
       #splash path { fill: #ecdcf8; opacity: .5; }
       #splash path + path { fill: #e3dcfb; opacity: .6; }
-      #splash .splash-logo { position: relative; display: flex; align-items: center; gap: 12px; }
+      #splash .splash-logo { position: relative; display: flex; align-items: center; }
       #splash .splash-mark { width: 72px; height: auto; }
-      #splash .splash-word { height: 29px; aspect-ratio: 341 / 68; background: #33136b;
-        -webkit-mask: url('/src/assets/wordmark.png') center / contain no-repeat; mask: url('/src/assets/wordmark.png') center / contain no-repeat; }
+      #splash .splash-spinner { position: relative; width: 42px; height: 42px; border: 4px solid #ded2f8; border-top-color: #6a27d6; border-right-color: #6a27d6; border-radius: 50%; animation: splash-spin .8s linear infinite; }
       #splash p { position: relative; display: flex; align-items: center; gap: 10px; margin: 0; }
       #splash p::before { content: ''; width: 14px; height: 14px; border: 2px solid #ded2f8; border-top-color: #6a27d6; border-radius: 50%; animation: splash-spin .7s linear infinite; }
       @keyframes splash-spin { to { transform: rotate(360deg); } }
@@ -42,11 +41,9 @@
         <path d="M0 0C90 10 140 70 170 140S260 260 350 258S520 360 560 490H0Z" />
         <path d="M0 150C80 140 150 190 190 250S330 330 380 380S440 450 450 490H0Z" />
       </svg>
-      <span class="splash-logo">
-        <img class="splash-mark" src="/src/assets/mark.png" alt="" />
-        <span class="splash-word" role="img" aria-label="devnote"></span>
-      </span>
-      <p><span id="splash-text" hidden>Loading your workspace…</span></p>
+      <span class="splash-logo"><img class="splash-mark" src="/src/assets/mark.png" alt="devnote" /></span>
+      <span class="splash-spinner" aria-hidden="true"></span>
+      <p><span id="splash-text" hidden>Preparing your workspace…</span></p>
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
