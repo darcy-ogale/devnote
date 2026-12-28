@@ -42,7 +42,6 @@ export default function Calendar() {
       <div className="cal-top">
         <h2><CalendarDays size={17} />Calendar</h2>
         <div className="cal-actions">
-          <button type="button" className="btn" onClick={() => show(now.slice(0, 7))}>Today</button>
           <button type="button" className="btn cal-toggle" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
             {expanded ? 'Hide calendar' : 'Show calendar'}<ChevronDown size={16} />
           </button>
@@ -77,6 +76,7 @@ export default function Calendar() {
                 </button>
               );
             })}
+            {Array.from({ length: 42 - blanks - days.length }, (_, i) => <span key={`end-${i}`} />)}
           </div>
           <div className="cal-legend" aria-hidden="true">
             {Object.entries(LEGEND).map(([kind, label]) => <span key={kind}><i className={`dot ${kind}`} />{label}</span>)}
