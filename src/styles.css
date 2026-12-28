@@ -129,7 +129,8 @@ kbd { font: 11px 'Geist Mono Variable', monospace; border: 1px solid var(--line)
 .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .wide { grid-column: 1 / -1; }
 .mini, .list, .results, .note-list ul { margin: 0; padding: 0; list-style: none; }
-.mini button, .results button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; }
+.mini button, .results button { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 10px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; }
+.mini-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .mini li:last-child button { border-bottom: 0; }
 .mini button:hover, .results button:hover { background: var(--faint); }
 .mini small { display: block; color: var(--muted); }

@@ -41,8 +41,7 @@ export default function Dashboard() {
     <ul className="mini">
       {list.map((t) => (
         <li key={t.id}><button onClick={() => setDialog({ mode: 'view', type: 'tasks', id: t.id })}>
-          <span className="grow">{t.title}<small className={overdue(t) ? 'late' : ''}>{side(t)}</small></span>
-          <Badge value={t.priority} />
+          <span className="grow"><span className="mini-title">{t.title}<Badge value={t.priority} /></span><small className={overdue(t) ? 'late' : ''}>{side(t)}</small></span>
         </button></li>
       ))}
     </ul>
