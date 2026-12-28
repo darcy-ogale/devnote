@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fcf6ff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="devnote" />
+    <title>devnote</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/icons/favicon.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <style>
+      /* The loading screen. It is written here so that it shows before the app's own files have arrived.
+         It carries the same logo as the login page. */
+      #splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+        overflow: hidden; background: linear-gradient(165deg, #fcf6ff 0%, #f7f3fe 55%, #f1edfd 100%); color: #625b7a;
+        font: 500 14px/1.5 'Inter Variable', system-ui, sans-serif; }
+      #splash[hidden], #splash [hidden] { display: none; }
+      #splash svg { position: absolute; height: auto; }
+      #splash .wave-top { top: 0; right: 0; width: min(544px, 72vw); }
+      #splash .wave-bottom { bottom: 0; left: 0; width: min(560px, 82vw); }
+      #splash path { fill: #ecdcf8; opacity: .5; }
+      #splash path + path { fill: #e3dcfb; opacity: .6; }
+      #splash .splash-logo { position: relative; display: flex; align-items: center; gap: 12px; }
+      #splash .splash-mark { width: 72px; height: auto; }
+      #splash .splash-word { height: 29px; aspect-ratio: 341 / 68; background: #33136b;
+        -webkit-mask: url('/src/assets/wordmark.png') center / contain no-repeat; mask: url('/src/assets/wordmark.png') center / contain no-repeat; }
+      #splash p { position: relative; display: flex; align-items: center; gap: 10px; margin: 0; }
+      #splash p::before { content: ''; width: 14px; height: 14px; border: 2px solid #ded2f8; border-top-color: #6a27d6; border-radius: 50%; animation: splash-spin .7s linear infinite; }
+      @keyframes splash-spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="splash" role="status">
+      <svg class="wave-top" viewBox="0 0 544 360" aria-hidden="true">
+        <path d="M0 0C20 110 90 190 190 210S330 330 544 360V0Z" />
+        <path d="M100 0C110 90 170 150 260 160S390 280 544 300V0Z" />
+      </svg>
+      <svg class="wave-bottom" viewBox="0 0 560 490" aria-hidden="true">
+        <path d="M0 0C90 10 140 70 170 140S260 260 350 258S520 360 560 490H0Z" />
+        <path d="M0 150C80 140 150 190 190 250S330 330 380 380S440 450 450 490H0Z" />
+      </svg>
+      <span class="splash-logo">
+        <img class="splash-mark" src="/src/assets/mark.png" alt="" />
+        <span class="splash-word" role="img" aria-label="devnote"></span>
+      </span>
+      <p><span id="splash-text" hidden>Loading your workspace…</span></p>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

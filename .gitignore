@@ -1,0 +1,8 @@
+node_modules
+dist
+# your own notes, if the old data file is still in the folder
+/data
+.env
+.env.*
+!.env.example
+.vercel

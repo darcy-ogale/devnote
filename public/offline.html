@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>devnote is offline</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 24px;
+        text-align: center; font-family: system-ui, sans-serif; background: linear-gradient(165deg, #fcf6ff, #f7f3fe 55%, #f1edfd) fixed; color: #150f2b; }
+      svg { position: fixed; z-index: -1; height: auto; fill: #e6daf9; opacity: .55; }
+      .wave-top { top: 0; right: 0; width: min(544px, 72vw); }
+      .wave-bottom { bottom: 0; left: 0; width: min(560px, 82vw); }
+      img { width: 96px; height: 96px; }
+      h1 { font-size: 21px; margin: 10px 0 0; }
+      p { margin: 0; color: #5e5672; }
+      button { margin-top: 12px; padding: 13px 30px; border: 0; border-radius: 9px; background: #6a27d6; color: #fff; font: 600 15px system-ui, sans-serif; }
+    </style>
+  </head>
+  <body>
+    <svg class="wave-top" viewBox="0 0 544 360">
+    <path d="M0 0C20 110 90 190 190 210S330 330 544 360V0Z" />
+    <path d="M100 0C110 90 170 150 260 160S390 280 544 300V0Z" />
+    </svg>
+    <svg class="wave-bottom" viewBox="0 0 560 490">
+    <path d="M0 0C90 10 140 70 170 140S260 260 350 258S520 360 560 490H0Z" />
+    <path d="M0 150C80 140 150 190 190 250S330 330 380 380S440 450 450 490H0Z" />
+    </svg>
+    <img src="icons/icon-192.png" alt="" />
+    <h1>You're offline</h1>
+    <p>Connect to the internet to open your notes.</p>
+    <button onclick="location.reload()">Try again</button>
+  </body>
+</html>
