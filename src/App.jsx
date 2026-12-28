@@ -64,6 +64,7 @@ export default function App() {
     document.getElementById('splash').hidden = !loading;
     document.getElementById('splash-text').hidden = !entered;
     document.getElementById('splash-logo').hidden = entered;
+    document.querySelector('#splash .splash-spinner').hidden = entered;
   }, [loading, entered]);
   const [page = 'dashboard', param] = useRoute();
   const [drawer, setDrawer] = useState(false);

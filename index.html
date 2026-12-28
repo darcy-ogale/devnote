@@ -26,7 +26,6 @@
       #splash .splash-mark { width: 72px; height: auto; }
       #splash .splash-spinner { position: relative; width: 42px; height: 42px; border: 4px solid #ded2f8; border-top-color: #6a27d6; border-right-color: #6a27d6; border-radius: 50%; animation: splash-spin .8s linear infinite; }
       #splash p { position: relative; display: flex; align-items: center; gap: 10px; margin: 0; }
-      #splash p::before { content: ''; width: 14px; height: 14px; border: 2px solid #ded2f8; border-top-color: #6a27d6; border-radius: 50%; animation: splash-spin .7s linear infinite; }
       @keyframes splash-spin { to { transform: rotate(360deg); } }
     </style>
   </head>
@@ -43,7 +42,7 @@
       </svg>
       <span id="splash-logo" class="splash-logo"><img class="splash-mark" src="/src/assets/mark.png" alt="devnote" /></span>
       <span class="splash-spinner" aria-hidden="true"></span>
-      <p><span id="splash-text" hidden>Preparing your workspace…</span></p>
+      <p id="splash-text" hidden>Preparing your workspace…</p>
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
