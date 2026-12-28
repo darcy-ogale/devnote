@@ -73,7 +73,7 @@ function PasswordField({ label = 'Password', fresh, value, onChange, error, hint
           autoComplete={fresh ? 'new-password' : 'current-password'} placeholder="••••••••" autoCapitalize="none" spellCheck="false"
           value={value} onChange={(e) => onChange(e.target.value)} onKeyDown={watchCapsLock} onKeyUp={watchCapsLock} />
         <button type="button" aria-label={visible ? 'Hide password' : 'Show password'} onClick={() => setVisible(!visible)}>
-          {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+          {visible ? <Eye size={18} /> : <EyeOff size={18} />}
         </button>
         <Tip error={error} />
       </div>
